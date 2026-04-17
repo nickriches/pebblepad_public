@@ -68,6 +68,10 @@ remove_email = function(x){
 }
 
 
+now = function(){
+  return(format(Sys.Date(), "%Y-%m-%d"))
+}
+
 # Workaround for Chromium Issue 468227 from https://forum.posit.co/t/shinylive-download-works-with-firefox-fails-on-chrome/198542
 downloadButton <- function(...) {
   tag <- shiny::downloadButton(...)
@@ -225,35 +229,6 @@ server <- function(input, output, session) { # server ----
     
     
     
-    # 
-    # file_names = input$upload$name[str_detect(input$upload$name, regex('digitalsignature', ignore_case = TRUE))]
-    # data_paths = input$upload$datapath[str_detect(input$upload$name, regex('digitalsignature', ignore_case = TRUE))]
-    # 
-    # 
-    # if (!identical(file_names, character(0))){
-    # 
-    #     for (i in 1:length(file_names)){
-    #       
-    #       if(tools::file_ext(file_names)[i] == "csv") df = vroom::vroom(data_paths[i], delim = ",")
-    #       if(tools::file_ext(file_names)[i] == "tsv") df = vroom::vroom(data_paths[i], delim = "\t")
-    #       
-    #       
-    #       if(i == 1) df_result_sig = df
-    #       
-    #       if(i > 1) df_result_sig = bind_rows(df_result_sig, df)
-    #       
-    #       df_result_sig = rename(df_result_sig, assessor_email = Email)
-    #       
-    #       
-    #       df_result = left_join(df_result, df_result_sig, join_by(Username == `Publisher Username`, Submission == `Submission title`))
-    #       
-    #       na_to_dots <- function(x) ifelse(is.na(x),"...",x)
-    #       df_result %>% mutate_if(.predicate = is.character,.funs = na_to_dots) -> df_result
-    #         
-    #       df_result$`Signed on CHAR` = as.character(df_result$`Signed on`)
-    #     }
-    #   
-    # } # End of loop
     
     return(df_result)
     
@@ -267,7 +242,7 @@ server <- function(input, output, session) { # server ----
       paste("PebblePadDownload_", now(), ".csv", sep="")
     },
     content = function(file) {
-      write_csv(df(), file)
+      write.csv(df(), file)
     }
   )
   
